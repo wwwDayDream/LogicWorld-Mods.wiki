@@ -15,7 +15,7 @@ This section will cover basic starter questions that can get you from nothing to
 ***
 _**Write LogicScript??**_
 
-[LogicScript](https://github.com/pipe01/LogicScript/wiki/Syntax-reference) is a scripting language designed to handle binary information. The provided link is a syntax reference, however behind it may be, that provides in-depth understanding of the language. Note: [Tasks](https://github.com/pipe01/LogicScript/wiki/Syntax-reference#Tasks), `@update`/`@print`, do not work as of 04/15/2023. For updating scripts see [AUTOUPDATE Tag](#LogicScript_Tags)
+[LogicScript](https://github.com/pipe01/LogicScript/wiki/Syntax-reference) is a scripting language designed to handle binary information. The provided link is a syntax reference, however behind it may be, that provides in-depth understanding of the language. Note: [Tasks](https://github.com/pipe01/LogicScript/wiki/Syntax-reference#Tasks), `@update`/`@print`, do not work as of 04/15/2023. For updating scripts see [AUTOUPDATE Tag](#LogicScript-Tags)
 
 ***
 _**Run My Script??**_  -  Note: For more detailed information, see the [Commands](#Commands) section.
