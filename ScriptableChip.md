@@ -29,7 +29,7 @@ A ScriptableChip will store a reference to a linked label, in-game block that co
 
 ### LogicScript Tags
 
-When loading LogicScript code, my parsing will check for tags in any commented out lines. These tags should be formatted as such: `// [<TAG NAME>] <DATA>`
+When loading LogicScript code, the scriptable chips' parsing will check for tags in any commented out lines. These tags should be formatted as such: `// [<TAG NAME>] <DATA>`
 
 * `// [NAME] <string anyText>` 
 
