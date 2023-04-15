@@ -36,7 +36,7 @@ When loading LogicScript code, my parsing will check for tags in any commented o
 &nbsp;&nbsp;&nbsp;&nbsp;Will set the ScriptableChip's visual display title to the text after the tag.
 * `// [AUTOUPDATE] (int Frequency)`
 
-&nbsp;&nbsp;&nbsp;&nbsp;Will run the script every frame, unless **optional** Frequency is specified, then it will run the script every <Frequency> frames.
+&nbsp;&nbsp;&nbsp;&nbsp;Will run the script every frame, unless **optional** Frequency is specified, then it will run the script every \<Frequency\> frames.
 
 ### Commands
 1. `sCHZ.GetData`  
