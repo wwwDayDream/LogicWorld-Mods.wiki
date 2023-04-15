@@ -26,16 +26,42 @@ ScriptableChip provides several methods for getting your scripts into the in-gam
 _**Understand Linked Label/Files??**_
 
 When using the commmand `sCHZ.UpdateScript`, or it's alias `sCHZ.US`, the source of the script that will be inserted into the selected Chip(s) is determined in the following order:
-1. Does the Chip have a Linked File via the `sCHZ.LinkFile` command? If so:
-> &nbsp;&nbsp;&nbsp;&nbsp;Does the file exist, relative to your /GameData/ folder?
 
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If not this Chip is skipped and isn't updated. This is so you don't overwrite someone else's work in multiplayer!
-> 
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If so, the contents of the file are sent to the server for script validation and potential setting of new script.
-2. Does the Chip have a Linked Label via the `sCHZ.LinkLabel` command? If so:
+```mermaid
+%%{
+  init: {
+    'flowchart': { 'curve': 'stepbefore' }
+    'theme': 'dark',
+    'themeVariables': {
+      'primaryColor': '#BB2528',
+      'primaryTextColor': '#fff',
+      'primaryBorderColor': '#7C0000',
+      'lineColor': '#F8B229',
+      'secondaryColor': '#006100',
+      'tertiaryColor': '#fff',
+      'tertiaryTextColor': '#00'
+    }
+  }
+}%%
+graph TD
+    subgraph  
+        linkedFile{{Does Chip have Linked File?}}
+        linkedLabel{{Does Chip have Linked Label?}}
+        clipboard{{Does Clipboard contain text?}}
+        linkedFileExists(["Does Linked File exist in /GameData/?"])
+    textContents([Use text contents as source])
+    end
+    source[sCHZ.UpdateScript] ==> linkedFile
+    linkedFile --> |NO| linkedLabel
+    linkedFile --> |YES| linkedFileExists
+    linkedFileExists --> |YES| textContents
+    linkedLabel --> |NO| clipboard
+    linkedLabel --> |YES| textContents
+    clipboard --> |YES| textContents
+    textContents ==> Validate[Validate Script Source is Error Free]
+    Validate ==>|Error Free Script| F[Assign Script]
 
-> &nbsp;&nbsp;&nbsp;&nbsp;Send the text contents of the Label object to the server for script validation and potential setting of new script.
-3. Fallback and send the script from your clipboard to the server for validation.
+```
 
 Linking a label or file is a convenience feature that prevents you from having to type filenames or select labels everytime.
 
