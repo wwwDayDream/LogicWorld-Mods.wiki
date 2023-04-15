@@ -25,7 +25,19 @@ ScriptableChip provides several methods for getting your scripts into the in-gam
 ***
 _**Understand Linked Label/Files??**_
 
-A ScriptableChip will store a reference to a linked label, in-game block that contains a limited amount of text, or a linked file, in the form of `relativePath/filename.extension`. When using `sCHZ.UpdateScript`/`sCHZ.US`, if a selected chip has a linked label or file it will pull the text from that, if it exists on your machine in the case of files, and update the chips saved script with the contents of the label or file or clipboard. It will **never** sync the text from labels or files without you **selecting and executing** `sCHZ.UpdateScript`. Linking a label or file is a convenience feature that prevents you from having to type filenames or select labels everytime.
+When using the commmand `sCHZ.UpdateScript`, or it's alias `sCHZ.US`, the source of the script that will be inserted into the selected Chip(s) is determined in the following order:
+1. Does the Chip have a Linked File via the `sCHZ.LinkFile` command? If so:
+> &nbsp;&nbsp;&nbsp;&nbsp;Does the file exist, relative to your /GameData/ folder?
+
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If not this Chip is skipped and isn't updated. This is so you don't overwrite someone else's work in multiplayer!
+> 
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If so, the contents of the file are sent to the server for script validation and potential setting of new script.
+2. Does the Chip have a Linked Label via the `sCHZ.LinkLabel` command? If so:
+
+> &nbsp;&nbsp;&nbsp;&nbsp;Send the text contents of the Label object to the server for script validation and potential setting of new script.
+3. Fallback and send the script from your clipboard to the server for validation.
+
+Linking a label or file is a convenience feature that prevents you from having to type filenames or select labels everytime.
 
 ### LogicScript Tags
 
